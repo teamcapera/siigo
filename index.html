@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Asesor Virtual Siigo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fbfd;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      text-align: center;
+    }
+    h1 {
+      color: #1B73B3;
+    }
+    .question {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    .btn {
+      background: #1B73B3;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #155d8c;
+    }
+    .result {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #155d8c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 Asesor Virtual Siigo</h1>
+    <p class="question" id="question">¿Tienes un punto de venta físico donde atiendes clientes directamente?</p>
+    <div>
+      <button class="btn" onclick="answer('yes')">Sí</button>
+      <button class="btn" onclick="answer('no')">No</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      "¿Tienes un punto de venta físico donde atiendes clientes directamente?",
+      "¿Emites más de 240 facturas al año?",
+      "¿Necesitas controlar inventario?",
+      "¿Tienes empleados que requieran nómina?",
+      "¿Superas los 10 empleados?",
+      "¿Quieres enviar cotizaciones formales a tus clientes?",
+      "¿Quieres hacer cobros o facturación por WhatsApp?"
+    ];
+
+    let currentQuestion = 0;
+    let answers = [];
+
+    function answer(response) {
+      answers.push(response);
+
+      // Mostrar siguiente pregunta
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        document.getElementById("question").innerText = questions[currentQuestion];
+      } else {
+        showResult();
+      }
+
+      // Si ya tenemos 2 respuestas mínimas, podemos dar resultado
+      if (answers.length >= 2 && currentQuestion >= questions.length) {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      let resultText = "";
+
+      // Lógica básica de recomendación
+      if (answers[0] === "yes") {
+        if (answers[1] === "yes") {
+          resultText = "✅ Te recomendamos el plan <b>Sistema POS Inicio</b> – $534.000 (Facturas ilimitadas y gestión avanzada).";
+        } else {
+          resultText = "✅ Te recomendamos el plan <b>Sistema POS Esencial</b> – $299.900 (Hasta 240 facturas anuales).";
+        }
+      } else {
+        if (answers.includes("yes") && answers.includes("no")) {
+          resultText = "✅ Te recomendamos el plan <b>Facturación Electrónica PRO</b> – $680.900 (Gestión de clientes, reportes avanzados y cotizaciones).";
+        } else if (answers[1] === "yes") {
+          resultText = "✅ Te recomendamos el plan <b>Facturación Electrónica 1500</b> – $1.099.900 (Gran volumen de facturación).";
+        } else {
+          resultText = "✅ Te recomendamos el plan <b>Facturación Electrónica 120</b> – $275.900 (Perfecto para tu negocio en crecimiento).";
+        }
+      }
+
+      // Si nómina es requerida
+      if (answers[3] === "yes") {
+        if (answers[4] === "yes") {
+          resultText += "<br><br>👥 Además, necesitas <b>Nómina PLUS</b> para más de 10 empleados.";
+        } else {
+          resultText += "<br><br>👥 Además, necesitas <b>Nómina Lite 120</b> – $275.900 para gestionar hasta 10 empleados.";
+        }
+      }
+
+      document.getElementById("result").innerHTML = resultText;
+      document.querySelectorAll(".btn").forEach(btn => btn.style.display = "none");
+      document.getElementById("question").innerText = "¡Gracias por tus respuestas!";
+    }
+  </script>
+</body>
+</html>
